@@ -234,9 +234,9 @@ body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#0E1621
 // Replace these paths with your own image URLs or local file paths
 // Example: 'https://yoursite.com/selfie1.jpg' or './images/selfie1.jpg'
 const PHOTOS = [
-  'PASTE_IMAGE_URL_1_HERE',
-  'PASTE_IMAGE_URL_2_HERE',
-  'PASTE_IMAGE_URL_3_HERE',
+  'pic1.jpg',
+  'pic2.jpg',
+  'pic3.jpg',
 ];
 // ═══════════════════════════════════════════════════
 
@@ -287,15 +287,11 @@ function sendMessage(){
     lastSender='bot';
     addBubble(`<div class="row row-in tail"><div class="bubble b-in"><div class="b-text">${rText}</div><div class="b-meta b-meta-in">${now()}</div></div></div>`);
     if(c.type==='text+photo'){
-      let delay=500;
-      PHOTOS.forEach((url,i)=>{
-        if(url.startsWith('PASTE_'))return;
-        setTimeout(()=>{
-          lastSender='bot';
-          addBubble(`<div class="row row-in${i===0?' tail':''}"><div class="photo-wrap"><img src="${url}" alt="selfie" onerror="this.parentElement.innerHTML='<div style=padding:30px;text-align:center;color:var(--acc)>⚠️ Image not found<br><span style=font-size:11px;color:var(--sub)>${url}</span></div>'"><div class="photo-time">${now()}</div></div></div>`);
-        },delay);
-        delay+=400;
-      });
+      setTimeout(()=>{
+        lastSender='bot';
+        const url=PHOTOS[Math.floor(Math.random()*PHOTOS.length)];
+        addBubble(`<div class="row row-in tail"><div class="photo-wrap"><img src="${url}" alt="selfie" onerror="this.onerror=null;this.style.display='none';this.parentElement.innerHTML='<div style=padding:20px;text-align:center;color:#6EB1DE>📸 Image not found<br><span style=font-size:11px;color:#6EB1DE80>Check that '+url+' is in the same folder</span></div>'"><div class="photo-time">${now()}</div></div></div>`);
+      },600);
     }
     if(c.type==='text+call'){setTimeout(()=>{lastSender='bot';addBubble(`<div class="row row-in"><div class="call-link" onclick="startCall()"><span style="font-size:22px">📞</span><div style="flex:1"><div class="call-title">Quick Video Call</div><div class="call-url">clawdia.dev</div></div><span style="color:var(--acc);font-size:18px">›</span></div></div>`)},400)}
   },800+Math.random()*1200);
